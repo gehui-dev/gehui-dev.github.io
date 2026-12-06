@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search> 
+  
+  
+    
+    <entry>
+      <title>test</title>
+      <link href="/2026/12/06/test/"/>
+      <url>/2026/12/06/test/</url>
+      
+        <content type="html"><![CDATA[<div class=".article-gallery"></div>]]></content>
+      
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>关于t470p笔记本更新bios1.41导致i219-lm网卡mac地址丢失问题</title>
+      <link href="/2026/12/06/%E5%85%B3%E4%BA%8Et470p%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%9B%B4%E6%96%B0bios1-41%E5%AF%BC%E8%87%B4i219-lm%E7%BD%91%E5%8D%A1mac%E5%9C%B0%E5%9D%80%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%98/"/>
+      <url>/2026/12/06/%E5%85%B3%E4%BA%8Et470p%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%9B%B4%E6%96%B0bios1-41%E5%AF%BC%E8%87%B4i219-lm%E7%BD%91%E5%8D%A1mac%E5%9C%B0%E5%9D%80%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%98/</url>
+      
+        <content type="html"><![CDATA[<div class=".article-gallery"><h2 id="造成原因："><a href="#造成原因：" class="headerlink" title="造成原因："></a>造成原因：</h2><p>由于英特尔i219-lm网卡的MAC地址是和bios保存在同一个芯片里的，所以可能由于bios刷写错误或bios程序本身不完善导致MAC地址被擦除。</p><h2 id="解决方案："><a href="#解决方案：" class="headerlink" title="解决方案："></a>解决方案：</h2><p>可以通过eeupdate工具在pe环境下重新写入MAC地址，从而让网卡恢复正常。工具的使用方法请查看如下链接<a href="https://www.chiphell.com/thread-2415847-1-1.html">eeupdate工具使用方法 。</a></p><h2 id="注意事项："><a href="#注意事项：" class="headerlink" title="注意事项："></a>注意事项：</h2><ol><li>i219-lm网卡有多个版本，同机型eeprom数据正常是兼容的，但是我没有办法完全保证！我的t470p网卡是2版本但是我刷入5版本的eeprom备份数据网卡功能完全正常。</li><li>pe工具我使用的是微pe最新版本，经测试可以正常使用eeupdate这个工具，而不会导致系统卡死。正常系统或hotpe工具经测试系统会卡死。</li><li>MAC地址是eeprom里开头16位十六进制数字，并且这16个十六进制数字是MAC地址每两组调换位置构成，例如54-E1-AD-CE-8D-9C调换结果为E154 CEAD 9C8D。</li></ol><h2 id="相关工具："><a href="#相关工具：" class="headerlink" title="相关工具："></a>相关工具：</h2><p>eeupdate工具：<a href="https://wwbno.lanzoue.com/ikn3T4inebwd" title="提取码：bbgs">下载链接</a></p><p>eepupdate工具压缩包文件说明：</p><ol><li>Intel I219-LM网卡EEPROM文件.rar是i219-lm版本5的网卡eeprom备份数据（里面是一个123文件，将其放到eeupdate程序所在目录下面，然后选择Raw EEPROM -Extended然后输入文件地址123即可导入这个备份文件）</li><li>EEupdate_5.35.12.0.zip是工具本体</li><li>网卡MAC格式对照.txt是网卡MAC地址信息（eeprom备份数据里的MAC就是这个，也可以修改为自己的MAC地址）</li></ol></div>]]></content>
+      
+      
+      <categories>
+          
+          <category> 技术折腾 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> ThinkPadT470p </tag>
+            
+            <tag> BIOS更新 </tag>
+            
+            <tag> MAC地址丢失 </tag>
+            
+            <tag> I219-LM </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+  
+  
+</search>

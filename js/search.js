@@ -1,6 +1,9 @@
 // 搜索功能实现
 const searchInput = document.getElementById('search-input');
 const searchResults = document.getElementById('search-results');
+const backBg = document.getElementById('black-bg');
+const search = document.getElementById('search');
+const floatingSearchTrigger = document.getElementById('floating-search-trigger');
 
 if (searchInput && searchResults) {
     // 加载搜索数据
@@ -26,7 +29,7 @@ if (searchInput && searchResults) {
             }
             
             const items = xmlDoc.getElementsByTagName('entry');
-            console.log('找到的文章数量:', items.length);
+            // console.log('找到的文章数量:', items.length);
             
             for (let i = 0; i < items.length; i++) {
                 const item = items[i];
@@ -45,7 +48,7 @@ if (searchInput && searchResults) {
                     console.error('处理文章时出错:', error);
                 }
             }
-            console.log('搜索数据加载完成，共', searchData.length, '篇文章');
+            // console.log('搜索数据加载完成，共', searchData.length, '篇文章');
         })
         .catch(error => {
             console.error('加载search.xml失败:', error);
@@ -57,15 +60,15 @@ if (searchInput && searchResults) {
         searchResults.innerHTML = '';
         
         if (query) {
-            console.log('搜索关键词:', query);
-            console.log('当前搜索数据数量:', searchData.length);
+            // console.log('搜索关键词:', query);
+            // console.log('当前搜索数据数量:', searchData.length);
             
             const results = searchData.filter(item => 
                 item.title.toLowerCase().includes(query) || 
                 item.content.toLowerCase().includes(query)
             );
             
-            console.log('搜索结果数量:', results.length);
+            // console.log('搜索结果数量:', results.length);
             
             if (results.length > 0) {
                 results.forEach(result => {
@@ -83,11 +86,30 @@ if (searchInput && searchResults) {
             searchResults.style.display = 'none';
         }
     });
-    
-    // 点击页面其他地方关闭搜索结果
-    document.addEventListener('click', function(e) {
-        if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
-            searchResults.style.display = 'none';
+    // 点击搜索按钮显示搜索界面
+    floatingSearchTrigger.addEventListener('click', function(){
+        if(backBg.style.display == 'none' && search.style.display == 'none') {
+            backBg.style.display = 'block';
+            search.style.display = 'block';
+        } else {
+            backBg.style.display = 'none';
+            search.style.display = 'none';
         }
+
+    })
+    // 点击透明背景隐藏搜索界面
+    backBg.addEventListener('click', function() {
+            backBg.style.display = 'none';
+            search.style.display = 'none';
+            searchResults.style.display = 'none';
+            if (searchInput) searchInput.value = '';
+    })
+
+    // 监听页面显示事件（解决浏览器前进/后退导致弹窗残留）
+    window.addEventListener('pageshow', function (event) {
+        backBg.style.display = 'none';
+        search.style.display = 'none';
+        searchResults.style.display = 'none';
+        if (searchInput) searchInput.value = '';
     });
 }

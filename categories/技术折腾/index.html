@@ -12,57 +12,61 @@
 
     
         
-<link rel="stylesheet" href="/css/highlight/style1.css">
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/highlight/style1.css">
 
-        
-<link rel="stylesheet" href="/css/a11y-dark.min.css">
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/a11y-dark.min.css">
 
-        
-<link rel="stylesheet" href="/css/reset.css">
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/reset.css">
 
-        
-<link rel="stylesheet" href="/css/markdown.css">
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/markdown.css">
 
-        
-<link rel="stylesheet" href="/css/fonts.css">
-
-         <!--注意：首页既不是post也不是page-->
-        
-
-        
-<link rel="stylesheet" href="/css/ui.css">
-
-        
-<link rel="stylesheet" href="/css/style.css">
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/fonts.css">
 
 
-        
+            <!--注意：首页既不是post也不是page-->
+            
+
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/ui.css">
+
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/style.css">
+
+
             <!--返回顶部css-->
             
-<link rel="stylesheet" href="/css/returnToTop.css">
+                
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/returnToTop.css">
+
+                
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/unicons.css">
 
             
-<link rel="stylesheet" href="/css/unicons.css">
-
-        
-        
-            <!--目录-->
             
-<link rel="stylesheet" href="/css/toc.css">
+                <!--目录-->
+                
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/toc.css">
 
+            
         
     
 
+
     
         
-<link rel="stylesheet" href="/css/returnToLastPage.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/returnToLastPage.css">
 
     
 
     
-<link rel="stylesheet" href="/css/lightgallery-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/css/lightgallery-bundle.min.css">
 
-
+<!-- 样式注入 -->
     
         
 <link rel="stylesheet" href="/css/custom.css">
@@ -284,8 +288,19 @@
 
 
     <body>
+        <div id="search-container">
+            <div id="floating-search-trigger">
+                <svg t="1796538874898" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1681" width="20" height="20"><path d="M433.701588 868.849554C194.590691 868.849554 0.035278 674.258862 0.035278 435.147966S194.590691 1.446378 433.701588 1.446378c239.146174 0 433.666311 194.555414 433.666311 433.66631s-194.520136 433.736866-433.666311 433.736866z m0-764.004823c-182.137734 0-330.267957 148.165501-330.267957 330.267957s148.165501 330.303235 330.267957 330.303235 330.267957-148.165501 330.267958-330.303235-148.165501-330.267957-330.267958-330.267957z" fill="#fec591" p-id="1682"></path><path d="M1008.936507 1007.49013c-20.108175 20.108175-53.022083 20.108175-73.130258 0l-255.902987-255.902987c-20.108175-20.108175-20.108175-53.022083 0-73.094981 20.108175-20.108175 53.022083-20.108175 73.130259 0l255.902986 255.902987c20.108175 20.072898 20.108175 52.986805 0 73.094981z" fill="#fec591" p-id="1683"></path></svg>
+            </div>
+            <li id="search">
+                <input type="text" id="search-input" placeholder="搜索文章..." />
+                <div id="search-results"></div>
+            </li>
+        </div>
+        <div id="black-bg"></div>
+
         
-        <script src="https://cdn.jsdelivr.net/npm/darkreader@4.9.80/darkreader.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/darkreader.min.js"></script>
         <script>
             const drOptions = {
                 brightness: 100,
@@ -333,6 +348,7 @@
                 document.body.appendChild(btn);
                 // 点击切换逻辑
                 btn.addEventListener('click', () => {
+                    DarkReader.setFetchMethod(window.fetch);
                     if (DarkReader.isEnabled()) {
                         DarkReader.disable();
                         localStorage.setItem('theme', 'light');
@@ -425,7 +441,7 @@
                 </i></li>
             
         
-        <!-- 暂时注释掉，还需要调整css  -->
+
     </ul>
 </div>
 
@@ -502,59 +518,69 @@
 
 
     
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
-
-    <!--目录-->
-    
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
         
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/highlight.min.js"></script>
+
+        
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/highlightjs-line-numbers.js"></script>
+
+
+        
+        <!--回到顶部按钮-->
+        
+            
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/jquery.min.js"></script>
+
+            
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/returnToTop.js"></script>
+
+        
+
+        
+            
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/returnToLastPage.js"></script>
+
+        
+        
+        
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/randomHeaderContent.js"></script>
+
+    
+        <!--目录-->
+        
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript" ></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js" type="text/javascript" ></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.tocify/1.9.0/javascripts/jquery.tocify.min.js" type="text/javascript" ></script>
+            
 <script src="/js/toc.js"></script>
 
-    
-
-    
-<script src="/js/randomHeaderContent.js"></script>
-
-    <!--回到顶部按钮-->
-    
         
-<script src="/js/returnToTop.js"></script>
-
-    
-
-    
-        
-<script src="/js/returnToLastPage.js"></script>
-
     
 
 
 
 
-
-<script src="/js/lightgallery/lightgallery.umd.min.js"></script>
-
-
-
-<script src="/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/lightgallery.umd.min.js"></script>
 
 
 
-<script src="/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/plugins/lg-thumbnail.umd.min.js"></script>
 
 
-<script src="/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/plugins/lg-fullscreen.umd.min.js"></script>
 
 
-<script src="/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/plugins/lg-autoplay.umd.min.js"></script>
 
 
-<script src="/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/plugins/lg-zoom.umd.min.js"></script>
 
 
-<script src="/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/plugins/lg-rotate.umd.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/lightgallery/plugins/lg-paper.umd.min.js"></script>
 
 
 
@@ -603,8 +629,12 @@
             
     </body>
 </html>
-<script src="/js/emojiHandler.js"></script>
-<script src="/js/search.js"></script>
+
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/emojiHandler.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/gh/gehui-dev/cdn/js/search.js"></script>
+
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         wrapEmojis('.paper');
