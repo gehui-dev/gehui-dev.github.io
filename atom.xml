@@ -10,20 +10,26 @@
   <rights>All rights reserved 2026, gehui</rights>
   <subtitle>爱代码，不爱BUG!</subtitle>
   <title>不想沉默</title>
-  <updated>2026-12-05T09:29:55.763Z</updated>
+  <updated>2026-12-06T02:28:29.839Z</updated>
   <entry>
     <author>
       <name>gehui</name>
     </author>
+    <category term="技术折腾" scheme="http://gehui-dev.github.io/categories/%E6%8A%80%E6%9C%AF%E6%8A%98%E8%85%BE/"/>
+    <category term="ThinkPadT470p" scheme="http://gehui-dev.github.io/tags/ThinkPadT470p/"/>
+    <category term="BIOS更新" scheme="http://gehui-dev.github.io/tags/BIOS%E6%9B%B4%E6%96%B0/"/>
+    <category term="MAC地址丢失" scheme="http://gehui-dev.github.io/tags/MAC%E5%9C%B0%E5%9D%80%E4%B8%A2%E5%A4%B1/"/>
+    <category term="I219-LM" scheme="http://gehui-dev.github.io/tags/I219-LM/"/>
     <content>
-      <![CDATA[<div class=".article-gallery"><h2 id="title-Hello-World"><a href="#title-Hello-World" class="headerlink" title="title: Hello World"></a>title: Hello World</h2><p>Welcome to <a href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p><br /><h2 id="update-data"><a href="#update-data" class="headerlink" title="update data"></a>update data</h2><h3 id="install"><a href="#install" class="headerlink" title="install"></a>install</h3><br /><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install update</span><br></pre></td></tr></table></figure><h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/writing.html">Writing</a></p><h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/server.html">Server</a></p><h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/generating.html">Generating</a></p><h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure><p>More info: <a href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p></div>]]>
+      <![CDATA[<div class=".article-gallery"><h2 id="造成原因："><a href="#造成原因：" class="headerlink" title="造成原因："></a>造成原因：</h2><p>由于英特尔i219-lm网卡的MAC地址是和bios保存在同一个芯片里的，所以可能由于bios刷写错误或bios程序本身不完善导致MAC地址被擦除。</p><h2 id="解决方案："><a href="#解决方案：" class="headerlink" title="解决方案："></a>解决方案：</h2><p>可以通过eeupdate工具在pe环境下重新写入MAC地址，从而让网卡恢复正常。工具的使用方法请查看如下链接<a href="https://www.chiphell.com/thread-2415847-1-1.html">eeupdate工具使用方法 。</a></p><h2 id="注意事项："><a href="#注意事项：" class="headerlink" title="注意事项："></a>注意事项：</h2><ol><li>i219-lm网卡有多个版本，同机型eeprom数据正常是兼容的，但是我没有办法完全保证！我的t470p网卡是2版本但是我刷入5版本的eeprom备份数据网卡功能完全正常。</li><li>pe工具我使用的是微pe最新版本，经测试可以正常使用eeupdate这个工具，而不会导致系统卡死。正常系统或hotpe工具经测试系统会卡死。</li><li>MAC地址是eeprom里开头16位十六进制数字，并且这16个十六进制数字是MAC地址每两组调换位置构成，例如54-E1-AD-CE-8D-9C调换结果为E154 CEAD 9C8D。</li></ol><h2 id="相关工具："><a href="#相关工具：" class="headerlink" title="相关工具："></a>相关工具：</h2><p>eeupdate工具：<a href="https://wwbno.lanzoue.com/ikn3T4inebwd" title="提取码：bbgs">下载链接</a></p><p>eepupdate工具压缩包文件说明：</p><ol><li>Intel I219-LM网卡EEPROM文件.rar是i219-lm版本5的网卡eeprom备份数据（里面是一个123文件，将其放到eeupdate程序所在目录下面，然后选择Raw EEPROM -Extended然后输入文件地址123即可导入这个备份文件）</li><li>EEupdate_5.35.12.0.zip是工具本体</li><li>网卡MAC格式对照.txt是网卡MAC地址信息（eeprom备份数据里的MAC就是这个，也可以修改为自己的MAC地址）</li></ol></div>]]>
     </content>
-    <id>http://gehui-dev.github.io/2026/12/05/hello-world/</id>
-    <link href="http://gehui-dev.github.io/2026/12/05/hello-world/"/>
-    <published>2026-12-05T09:29:55.748Z</published>
+    <id>http://gehui-dev.github.io/2026/12/06/%E5%85%B3%E4%BA%8Et470p%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%9B%B4%E6%96%B0bios1-41%E5%AF%BC%E8%87%B4i219-lm%E7%BD%91%E5%8D%A1mac%E5%9C%B0%E5%9D%80%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%98/</id>
+    <link href="http://gehui-dev.github.io/2026/12/06/%E5%85%B3%E4%BA%8Et470p%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%9B%B4%E6%96%B0bios1-41%E5%AF%BC%E8%87%B4i219-lm%E7%BD%91%E5%8D%A1mac%E5%9C%B0%E5%9D%80%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%98/"/>
+    <published>2026-12-06T01:15:14.000Z</published>
     <summary>
-      <![CDATA[<div class=".article-gallery"><h2 id="title-Hello-World"><a href="#title-Hello-World" class="headerlink" title="title: Hello World"></a>titl]]>
+      <![CDATA[<div class=".article-gallery"><h2 id="造成原因："><a href="#造成原因：" class="headerlink" title="造成原因："></a>造成原因：</h2><p>由于英特尔i219-lm网卡的MAC地址是和bios保存]]>
     </summary>
-    <updated>2026-12-05T09:29:55.763Z</updated>
+    <title>关于t470p笔记本更新bios1.41导致i219-lm网卡mac地址丢失问题</title>
+    <updated>2026-12-06T02:28:29.839Z</updated>
   </entry>
 </feed>
