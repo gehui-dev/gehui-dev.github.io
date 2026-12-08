@@ -18,7 +18,7 @@ p
 
 body
 {
-    font-family: "LXGW WenKai", "Times New Roman", Helvetica, Tahoma, Arial, "notoserifsc-medium", "Microsoft YaHei", "Hiragino Sans GB", "WenQuanYi Micro Hei", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     font-size: 16.8px;
     line-height: 1.7;
     /* letter-spacing: 0.6px; */
@@ -312,8 +312,7 @@ a
 }
 
 body.lightbox-open .progress-wrap,
-body.lightbox-open .return-to-last-progress-wrap,
-body.lightbox-open .theme-dark-mode-toggle
+body.lightbox-open .return-to-last-progress-wrap
 {
     display: none !important;
 }
@@ -739,18 +738,6 @@ margin-left: 10px; /* 调整a标签和span之间的距离 */
     }
 }
 
-/* .darkmode-layer, .darkmode-toggle {
-    z-index: 500;
-} */
-
-.darkmode-background {
-    background: transparent !important;
-}
-/* 覆盖原始darkmode样式 */
-.darkmode-ignore{
-    isolation:isolate;
-    display: initial;
-}
 
 /* 搜索功能样式 */
 #search-container {

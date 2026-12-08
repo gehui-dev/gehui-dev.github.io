@@ -1,61 +1,25 @@
 $(document).ready(function() {
-    var headingCount1 = $("h1").length;
-    var headingCount2 = $("h2").length;
-    var headingCount3 = $("h3").length;
-    var headingCount4 = $("h4").length;
-    var headingCount5 = $("h5").length;
-    var headingCount6 = $("h6").length;
-    var headingCount7 = $("h7").length;
-    var tocHeading = "";
-
-    if (headingCount1 > 1) {
-      if(tocHeading == "") {
-        tocHeading = "h1";
-      } else {
-        tocHeading += ",h1"
+    var tocHeading = [];
+    // 动态检查标题，有就纳入目录树，除h1标签外断层就忽略后面所有标题
+    for (var i = 1; i <= 6; i++) {
+      if ($("h" + i).length > 0) {
+        tocHeading.push("h" + i);
+      } else if (i > 1) {
+        break;
       }
     }
-
-    if (headingCount2 > 1) {
-        if(tocHeading == "") {
-          tocHeading = "h2";
-        } else {
-          tocHeading += ",h2"
-        }
-    }
-
-    if (headingCount3 > 1) {
-        if(tocHeading == "") {
-          tocHeading = "h3";
-        } else {
-          tocHeading += ",h3"
-        }
-    }
-
-    if (headingCount4 > 1) {
-        if(tocHeading == "") {
-          tocHeading = "h4";
-        } else {
-          tocHeading += ",h4"
-        }
-    }
-    if (headingCount5 > 1) {
-        if(tocHeading == "") {
-          tocHeading = "h5";
-        } else {
-          tocHeading += ",h5"
-        }
-    }
-
-    if (headingCount6 > 1) {
-        if(tocHeading == "") {
-          tocHeading = "h6";
-        } else {
-          tocHeading += ",h6"
-        }
-    }
-
-    $("#toc").tocify({
-        selectors: tocHeading
+    // 标题数量为零隐藏目录
+    if (!tocHeading.length) {
+      $("#toc").hide();
+    } else {
+      tocbot.init({
+        tocSelector: '#toc',          // 目录容器
+        contentSelector: '.post-main', // 内容区域
+        headingSelector: tocHeading.join(","),   // 抓取哪些标题
+        tocScrollOffset: 100,
+        bottomModeThreshold: -100,
       });
-  });
+
+    }
+
+});

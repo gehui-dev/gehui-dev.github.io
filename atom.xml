@@ -10,23 +10,7 @@
   <rights>All rights reserved 2026, gehui</rights>
   <subtitle>爱代码，不爱BUG!</subtitle>
   <title>不想沉默</title>
-  <updated>2026-12-06T07:16:40.638Z</updated>
-  <entry>
-    <author>
-      <name>gehui</name>
-    </author>
-    <content>
-      <![CDATA[<div class=".article-gallery"></div>]]>
-    </content>
-    <id>http://gehui-dev.github.io/2026/12/06/test/</id>
-    <link href="http://gehui-dev.github.io/2026/12/06/test/"/>
-    <published>2026-12-06T07:16:40.000Z</published>
-    <summary>
-      <![CDATA[<div class=".article-gallery"></div>]]>
-    </summary>
-    <title>test</title>
-    <updated>2026-12-06T07:16:40.638Z</updated>
-  </entry>
+  <updated>2026-12-08T07:42:16.769Z</updated>
   <entry>
     <author>
       <name>gehui</name>
@@ -46,6 +30,6 @@
       <![CDATA[<div class=".article-gallery"><h2 id="造成原因："><a href="#造成原因：" class="headerlink" title="造成原因："></a>造成原因：</h2><p>由于英特尔i219-lm网卡的MAC地址是和bios保存]]>
     </summary>
     <title>关于t470p笔记本更新bios1.41导致i219-lm网卡mac地址丢失问题</title>
-    <updated>2026-12-06T02:28:29.839Z</updated>
+    <updated>2026-12-08T07:42:16.769Z</updated>
   </entry>
 </feed>
