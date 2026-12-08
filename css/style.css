@@ -742,7 +742,7 @@ margin-left: 10px; /* 调整a标签和span之间的距离 */
 /* 搜索功能样式 */
 #search-container {
     position: fixed;
-    bottom: 95px; 
+    bottom: 100px; 
     left: 42px; 
     z-index: 2;
     
