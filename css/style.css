@@ -743,7 +743,7 @@ margin-left: 10px; /* 调整a标签和span之间的距离 */
 #search-container {
     position: fixed;
     bottom: 100px; 
-    left: 42px; 
+    left: 50px; 
     z-index: 2;
     
 }
@@ -759,7 +759,7 @@ margin-left: 10px; /* 调整a标签和span之间的距离 */
     border-width: 1px;
     border-style: solid;
     border-color: #fec591;
-    background-color: #005454;
+    background-color: transparent;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     user-select: none;
     -webkit-tap-highlight-color: transparent; 
